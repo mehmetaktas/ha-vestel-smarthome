@@ -9,7 +9,7 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
@@ -111,14 +111,12 @@ class VestelCoordinator(DataUpdateCoordinator[dict[str, DeviceState]]):
         """Send a register command and optimistically reflect it."""
         state = (self.data or {}).get(device_id)
         if state is None:
-            raise UpdateFailed(f"Unknown device {device_id}")
+            raise HomeAssistantError(f"Unknown device {device_id}")
 
         try:
             await self.api.async_send_command(state.device, command)
-        except VestelAuthError as err:
-            raise ConfigEntryAuthFailed(str(err)) from err
         except VestelError as err:
-            raise UpdateFailed(str(err)) from err
+            raise HomeAssistantError(str(err)) from err
 
         register, value = command[:7], command[7:]
         if value.isdigit():

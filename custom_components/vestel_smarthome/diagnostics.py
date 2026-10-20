@@ -9,17 +9,23 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import HomeAssistant
 
-from .const import CONF_REFRESH_TOKEN, DOMAIN
+from .const import CONF_HOME_ID, CONF_REFRESH_TOKEN, DOMAIN
 from .coordinator import VestelCoordinator
 
 TO_REDACT = {
     CONF_EMAIL,
+    CONF_HOME_ID,
     CONF_PASSWORD,
     CONF_REFRESH_TOKEN,
+    "deviceId",
+    "deviceName",
+    "homeId",
+    "homeName",
     "mac",
     "serialNumber",
     "orderNumber",
     "registeredBy",
+    "roomName",
     "pubTopic",
     "subTopic",
     "homeConnectivityTopic",

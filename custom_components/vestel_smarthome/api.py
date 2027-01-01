@@ -36,6 +36,14 @@ class VestelAuthError(VestelError):
     """Credentials or tokens were rejected."""
 
 
+class VestelAccessError(VestelError):
+    """The sign-in is valid, but the cloud refuses access to the resource.
+
+    Seen while the account has a consent waiting to be accepted in the mobile
+    app. Entering the password again does not help.
+    """
+
+
 def _secret_hash(username: str) -> str:
     digest = hmac.new(
         CLIENT_SECRET.encode(), (username + CLIENT_ID).encode(), hashlib.sha256
@@ -192,8 +200,12 @@ class VestelApi:
                         # Force a new token and try once more.
                         self._id_token_expires = 0.0
                         continue
-                    if resp.status in (401, 403):
+                    if resp.status == 401:
                         raise VestelAuthError(f"HTTP {resp.status} from {path}")
+                    if resp.status == 403:
+                        # An invalid token gets a 401, so this is not about the
+                        # credentials.
+                        raise VestelAccessError(f"HTTP {resp.status} from {path}")
                     if resp.status >= 400:
                         text = await resp.text()
                         raise VestelError(f"HTTP {resp.status} from {path}: {text[:200]}")

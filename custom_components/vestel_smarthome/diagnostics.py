@@ -37,7 +37,11 @@ async def async_get_config_entry_diagnostics(
     hass: HomeAssistant, entry: ConfigEntry
 ) -> dict[str, Any]:
     """Return diagnostics for a config entry."""
-    coordinator: VestelCoordinator = hass.data[DOMAIN][entry.entry_id]
+    # Missing while the entry failed to set up, which is when diagnostics matter.
+    coordinator: VestelCoordinator | None = hass.data.get(DOMAIN, {}).get(
+        entry.entry_id
+    )
+    devices = (coordinator.data or {}) if coordinator else {}
     return {
         "entry": async_redact_data(dict(entry.data), TO_REDACT),
         "options": dict(entry.options),
@@ -47,6 +51,6 @@ async def async_get_config_entry_diagnostics(
                 "registers": state.registers,
                 "discovery": state.schema.raw,
             }
-            for state in (coordinator.data or {}).values()
+            for state in devices.values()
         ],
     }

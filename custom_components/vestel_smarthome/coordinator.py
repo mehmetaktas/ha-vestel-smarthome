@@ -13,7 +13,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .api import VestelApi, VestelAuthError, VestelError
+from .api import VestelAccessError, VestelApi, VestelAuthError, VestelError
 from .const import DOMAIN, SUPPORTED_DEVICE_TYPES
 from .protocol import DeviceSchema
 
@@ -67,13 +67,7 @@ class VestelCoordinator(DataUpdateCoordinator[dict[str, DeviceState]]):
 
     async def async_load_devices(self) -> list[dict[str, Any]]:
         """Return the supported appliances, loading their schema once."""
-        try:
-            devices = await self.api.async_get_devices(self.home_id)
-        except VestelAuthError as err:
-            raise ConfigEntryAuthFailed(str(err)) from err
-        except VestelError as err:
-            raise UpdateFailed(str(err)) from err
-
+        devices = await self.api.async_get_devices(self.home_id)
         supported = [
             device
             for device in devices
@@ -103,6 +97,13 @@ class VestelCoordinator(DataUpdateCoordinator[dict[str, DeviceState]]):
                 )
         except VestelAuthError as err:
             raise ConfigEntryAuthFailed(str(err)) from err
+        except VestelAccessError as err:
+            # Not an auth failure: that would stop polling until the user signs
+            # in again, while this clears up once access is restored.
+            _LOGGER.debug("Access denied by the Vestel cloud: %s", err)
+            raise UpdateFailed(
+                translation_domain=DOMAIN, translation_key="access_denied"
+            ) from err
         except VestelError as err:
             raise UpdateFailed(str(err)) from err
         return states

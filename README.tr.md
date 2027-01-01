@@ -293,6 +293,11 @@ kez tekrar deneniyor. Senden bir şey istenmiyor.
 Assistant entegrasyon üzerinde yeniden kimlik doğrulama uyarısı gösterir. Yeni
 şifreyi oraya gir — kaldırıp tekrar eklemen gerekmez.
 
+**"Vestel erişime izin vermedi" (HTTP 403) diyor, ne yapmalıyım?** Şifrende sorun
+yok; Vestel eve erişimi reddediyor, çoğunlukla telefon uygulamasında onayını
+bekleyen bir metin olduğu için. Uygulamayı açıp onayla — entegrasyon denemeye
+devam eder ve kendiliğinden bağlanır.
+
 **Aynı anda telefon uygulamasını kullanabilir miyim?** Evet. İkisinin de kendi
 oturumu var, biri diğerini düşürmüyor.
 

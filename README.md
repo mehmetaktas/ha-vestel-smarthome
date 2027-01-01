@@ -293,6 +293,11 @@ unauthorised is retried once with a fresh token. Nothing is asked of you.
 sign in and Home Assistant shows a *Reconfigure* / re-authentication prompt on
 the integration. Enter the new password there — no need to remove and re-add it.
 
+**It says the Vestel cloud denied access (HTTP 403). What now?** Your password is
+fine; Vestel is refusing access to the home, typically because a consent is
+waiting for you in the phone app. Open the app and accept it — the integration
+keeps retrying and reconnects by itself.
+
 **Can I use the phone app at the same time?** Yes. Both hold their own session
 and neither logs the other out.
 

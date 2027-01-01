@@ -24,6 +24,7 @@
       }
     },
     "error": {
+      "access_denied": "Vestel bu eve erişime izin vermedi. Akıllı Yaşam / Evin Aklı uygulamasını aç, bekleyen onay varsa ver ve evin hâlâ listelendiğini kontrol et.",
       "cannot_connect": "Vestel bulut servisine ulaşılamadı.",
       "invalid_auth": "E-posta veya şifre hatalı.",
       "no_homes": "Bu hesaba kayıtlı ev bulunamadı."
@@ -41,6 +42,11 @@
           "scan_interval_seconds": "Sorgulama aralığı (saniye)"
         }
       }
+    }
+  },
+  "exceptions": {
+    "access_denied": {
+      "message": "Vestel bu eve erişime izin vermedi. Akıllı Yaşam / Evin Aklı uygulamasını aç, bekleyen onay varsa ver ve evin hâlâ listelendiğini kontrol et."
     }
   },
   "entity": {

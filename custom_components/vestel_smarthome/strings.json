@@ -24,6 +24,7 @@
       }
     },
     "error": {
+      "access_denied": "The Vestel cloud denied access to this home. Open the Akilli Yasam / Evin Akli app, accept any pending consent and check that the home is still listed.",
       "cannot_connect": "Could not reach the Vestel cloud.",
       "invalid_auth": "Incorrect e-mail or password.",
       "no_homes": "This account has no homes registered."
@@ -41,6 +42,11 @@
           "scan_interval_seconds": "Polling interval (seconds)"
         }
       }
+    }
+  },
+  "exceptions": {
+    "access_denied": {
+      "message": "The Vestel cloud denied access to this home. Open the Akilli Yasam / Evin Akli app, accept any pending consent and check that the home is still listed."
     }
   },
   "entity": {

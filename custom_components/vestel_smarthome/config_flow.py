@@ -18,7 +18,7 @@ from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .api import VestelApi, VestelAuthError, VestelError
+from .api import VestelAccessError, VestelApi, VestelAuthError, VestelError
 from .const import (
     CONF_HOME_ID,
     CONF_REFRESH_TOKEN,
@@ -56,6 +56,9 @@ class VestelConfigFlow(ConfigFlow, domain=DOMAIN):
             self._homes = await api.async_get_homes()
         except VestelAuthError:
             return "invalid_auth"
+        except VestelAccessError as err:
+            _LOGGER.debug("Access denied by the Vestel cloud: %s", err)
+            return "access_denied"
         except VestelError as err:
             _LOGGER.debug("Connection to the Vestel cloud failed: %s", err)
             return "cannot_connect"
